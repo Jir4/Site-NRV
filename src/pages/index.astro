@@ -1,7 +1,7 @@
 ---
 import NavBar from "../components/NavBar.astro";
 import HeroSection from "../components/HeroSection.astro";
-import GroupsLocationsSection from "../components/GroupsLocationsSection.astro";
+import GroupsSection from "../components/GroupsSection.astro";
 import PricingSection from "../components/PricingSection.astro";
 import ClubSection from "../components/ClubSection.astro";
 import GallerySection from "../components/GallerySection.astro";
@@ -21,7 +21,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <NavBar site={site} />
     <HeroSection helloAssoUrl={site.helloAssoUrl} />
     <main>
-      <GroupsLocationsSection site={site} />
+      <GroupsSection site={site} />
       <PricingSection site={site} />
       <ClubSection />
       <GallerySection />

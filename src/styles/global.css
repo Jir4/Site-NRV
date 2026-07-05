@@ -1,3 +1,72 @@
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-500.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-ext-500.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-600.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-ext-600.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-700.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+    U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC,
+    U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Rajdhani";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/rajdhani-v17-latin-ext-700.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7,
+    U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F,
+    U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113,
+    U+2C60-2C7F, U+A720-A7FF;
+}
+
 :root {
   --club: #95c23d;
   --club-text: #4f7018;
@@ -548,6 +617,116 @@ section {
   gap: 22px;
   margin-top: 22px;
 }
+.desktop-only {
+  display: block;
+}
+.mobile-only {
+  display: none;
+}
+.mobile-groups-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+.mobile-group-card {
+  gap: 0;
+}
+.mobile-group-card > p {
+  margin-bottom: 20px;
+}
+.mobile-schedule-list {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.mobile-schedule-slot {
+  display: grid;
+  gap: 12px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-schedule-slot:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.mobile-schedule-slot__time {
+  display: grid;
+  gap: 4px;
+}
+.mobile-schedule-slot__time span {
+  color: var(--club-text);
+  font-family: var(--display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.mobile-schedule-slot__time b {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.35rem;
+  line-height: 1.1;
+}
+.mobile-schedule-slot__time small {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.mobile-schedule-slot__locations {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mobile-schedule-slot__locations li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.mobile-location-detail {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 2px;
+}
+.mobile-location-detail small {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.mobile-location-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid rgba(149, 194, 61, 0.34);
+  border-radius: 999px;
+  background: rgba(149, 194, 61, 0.1);
+  color: var(--club-text);
+  font: inherit;
+  font-family: var(--display);
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.mobile-location-copy svg {
+  width: 15px;
+  height: 15px;
+}
+.mobile-location-copy.is-copied {
+  border-color: rgba(149, 194, 61, 0.68);
+  background: rgba(149, 194, 61, 0.2);
+}
+.mobile-location-copy:focus-visible {
+  outline: 2px solid rgba(149, 194, 61, 0.5);
+  outline-offset: 3px;
+}
 .location-group {
   padding: 16px;
   border: 1px solid var(--line);
@@ -789,6 +968,16 @@ section {
 
   .price b {
     justify-self: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
   }
 }
 

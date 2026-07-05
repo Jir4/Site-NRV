@@ -1,0 +1,16 @@
+---
+import type { SiteConfig } from "../data/site";
+import GroupsDesktop from "./GroupsDesktop.astro";
+import GroupsMobile from "./GroupsMobile.astro";
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+---
+
+<div id="groupes">
+  <GroupsDesktop site={site} />
+  <GroupsMobile site={site} />
+</div>

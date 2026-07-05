@@ -1,0 +1,119 @@
+---
+import type { Group, Location, ScheduleSlot, SiteConfig } from "../data/site";
+import CopyIcon from "./icons/CopyIcon.astro";
+
+interface Props {
+  site: SiteConfig;
+}
+
+const { site } = Astro.props;
+const locationsById = new Map(
+  site.locations.map((location: Location) => [location.id, location]),
+);
+
+const getSlotLocations = (slot: ScheduleSlot) =>
+  slot.locationIds
+    .map((locationId) => locationsById.get(locationId))
+    .filter((location): location is Location => Boolean(location));
+---
+
+<section class="groups-section groups-section-mobile mobile-only" aria-labelledby="groupes-mobile-title">
+  <div class="wrap">
+    <h2 id="groupes-mobile-title" class="section-title">Groupes, horaires et lieux.</h2>
+    <p class="intro">
+      Dès 5 ans, le club accompagne chaque patineur dans sa progression, de la
+      découverte du roller de vitesse jusqu’à la pratique en compétition.
+    </p>
+    <div class="mobile-groups-list">
+      {
+        site.groups.map((group: Group) => (
+          <article class="card mobile-group-card">
+            <strong>{group.age}</strong>
+            <h3>{group.name}</h3>
+            <p>{group.pitch}</p>
+            <div class="mobile-schedule-list" aria-label={`Créneaux ${group.name}`}>
+              {group.schedule.map((slot: ScheduleSlot) => {
+                const slotLocations = getSlotLocations(slot);
+
+                return (
+                  <div class="mobile-schedule-slot">
+                    <div class="mobile-schedule-slot__time">
+                      <span>{slot.label}</span>
+                      <b>{slot.time}</b>
+                      {slot.note && <small>{slot.note}</small>}
+                    </div>
+                    {slotLocations.length > 0 && (
+                      <ul class="mobile-schedule-slot__locations">
+                        {slotLocations.map((location: Location) => (
+                          <li>
+                            <span aria-hidden="true">📍</span>
+                            <span class="mobile-location-detail">
+                              <span>{location.name}</span>
+                              <small>{location.address}</small>
+                            </span>
+                            <button
+                              class="mobile-location-copy"
+                              type="button"
+                              data-mobile-copy-address
+                              data-copy-value={location.address}
+                              aria-label={`Copier l'adresse de ${location.name}`}
+                            >
+                              <CopyIcon />
+                              <span data-copy-feedback aria-live="polite">Copier</span>
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const copyAddress = async (value: string) => {
+    if (!navigator.clipboard || !window.isSecureContext) {
+      throw new Error("Clipboard API unavailable");
+    }
+
+    await navigator.clipboard.writeText(value);
+  };
+
+  document.querySelectorAll<HTMLButtonElement>("[data-mobile-copy-address]").forEach((button) => {
+    button.addEventListener("click", async () => {
+      const value = button.dataset.copyValue;
+      const feedback = button.querySelector<HTMLElement>("[data-copy-feedback]");
+
+      if (!value || !feedback) {
+        return;
+      }
+
+      const initialText = "Copier";
+
+      try {
+        await copyAddress(value);
+        button.disabled = true;
+        button.classList.add("is-copied");
+        feedback.textContent = "Copié";
+
+        window.setTimeout(() => {
+          button.disabled = false;
+          button.classList.remove("is-copied");
+          feedback.textContent = initialText;
+        }, 1600);
+      } catch {
+        feedback.textContent = "Erreur";
+
+        window.setTimeout(() => {
+          feedback.textContent = initialText;
+        }, 1600);
+      }
+    });
+  });
+</script>

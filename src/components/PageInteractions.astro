@@ -1,19 +1,59 @@
 <script>
-  import { initializeActiveNav } from "./interactions/active-nav";
-  import { initializeGallery } from "./interactions/gallery";
-  import { initializeGroupRelations } from "./interactions/group-relations";
-  import { initializeJoinConfetti } from "./interactions/join-confetti";
-  import { initializeKonamiPresident } from "./interactions/konami-president";
-  import { initializePhotoStacks } from "./interactions/photo-stack";
-  import { initializeScrollProgress } from "./interactions/scroll-progress";
-  import { initializeTrainingRoute } from "./interactions/training-route";
+  const runWhenIdle = (callback: () => void) => {
+    const requestIdleCallback = window.requestIdleCallback;
 
-  initializeScrollProgress();
-  initializeActiveNav();
-  initializeGallery();
-  initializeJoinConfetti();
-  initializeGroupRelations();
-  initializePhotoStacks();
-  initializeTrainingRoute();
-  initializeKonamiPresident();
+    if (typeof requestIdleCallback === "function") {
+      requestIdleCallback(callback, { timeout: 1800 });
+      return;
+    }
+
+    setTimeout(callback, 250);
+  };
+
+  const initializeCoreInteractions = async () => {
+    const [{ initializeScrollProgress }, { initializeActiveNav }] = await Promise.all([
+      import("./interactions/scroll-progress"),
+      import("./interactions/active-nav"),
+    ]);
+
+    initializeScrollProgress();
+    initializeActiveNav();
+  };
+
+  const initializeDeferredInteractions = async () => {
+    const [
+      { initializeGallery },
+      { initializeGroupRelations },
+      { initializeJoinConfetti },
+      { initializeKonamiPresident },
+      { initializePhotoStacks },
+    ] = await Promise.all([
+      import("./interactions/gallery"),
+      import("./interactions/group-relations"),
+      import("./interactions/join-confetti"),
+      import("./interactions/konami-president"),
+      import("./interactions/photo-stack"),
+    ]);
+
+    initializeGallery();
+    initializeGroupRelations();
+    initializeJoinConfetti();
+    initializeKonamiPresident();
+    initializePhotoStacks();
+  };
+
+  const initializeDesktopRoute = async () => {
+    if (!window.matchMedia("(min-width: 841px)").matches) {
+      return;
+    }
+
+    const { initializeTrainingRoute } = await import("./interactions/training-route");
+    initializeTrainingRoute();
+  };
+
+  initializeCoreInteractions();
+  runWhenIdle(() => {
+    initializeDeferredInteractions();
+    initializeDesktopRoute();
+  });
 </script>
