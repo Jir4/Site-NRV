@@ -1,0 +1,4 @@
+include:
+  - project: "reflect-tech.fr/internal/template"
+    ref: main
+    file: "/.gitlab-ci.yml"
