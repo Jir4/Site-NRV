@@ -6,7 +6,7 @@ export interface ScheduleSlot {
 }
 
 export interface Group {
-  name: "Enfants" | "Initiation" | "Compétition";
+  name: "Enfants" | "Initiation" | "Vitesse";
   age: string;
   pitch: string;
   time: string;
@@ -113,7 +113,7 @@ export const site = {
       details: "Cotisation annuelle - adhésion club + licence FFRS",
     },
     {
-      label: "Compétition",
+      label: "Vitesse",
       value: "150 €",
       details: "Cotisation annuelle - adhésion club + licence FFRS",
     },
@@ -122,7 +122,7 @@ export const site = {
     {
       id: "bazin",
       name: "Gymnase Bazin",
-      address: "24 rue des glacis, 54000 Nancy",
+      address: "49 rue Henri Bazin, 54000 Nancy",
       usedBy: "Enfants et initiation",
       type: "indoor",
       usage: "Enfants & initiation · Jeudi",
